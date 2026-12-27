@@ -1,5 +1,6 @@
 #pragma once
 
+#if defined(_WIN32)
 // fuck the ws2 library bro
 #include <winsock2.h>
 #include <windows.h>
@@ -166,3 +167,13 @@ namespace ipc {
     }
 
 }
+
+#else
+#include <atomic>
+
+namespace ipc {
+    inline std::atomic<bool> authenticated = false;
+    inline bool initializeDiscordAuth() { return false; }
+    inline void deafen(bool) {}
+}
+#endif

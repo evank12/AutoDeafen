@@ -5,6 +5,9 @@
 #include <Geode/loader/Event.hpp>
 #include <Geode/utils/web.hpp>
 
+#if defined(_WIN32)
+#include <windows.h>
+#endif
 
 #include "ipc.h"
 
@@ -14,7 +17,19 @@ using namespace geode::prelude;
 namespace helpers {
 
 
+	inline void persistClientCredentials() {
+		auto mod = Mod::get();
+		if (mod->getSettingValue<bool>("save_credentials")) {
+			mod->setSavedValue<std::string>("CLIENT_ID", CLIENT_ID);
+			mod->setSavedValue<std::string>("CLIENT_SECRET", CLIENT_SECRET);
+		} else {
+			mod->setSavedValue<std::string>("CLIENT_ID", "");
+			mod->setSavedValue<std::string>("CLIENT_SECRET", "");
+		}
+	}
+
 	inline std::string getClipboardText() {
+#if defined(_WIN32)
 		if (!OpenClipboard(nullptr)) return {};
 		auto h = GetClipboardData(CF_UNICODETEXT);
 		auto p = h ? static_cast<LPCWSTR>(GlobalLock(h)) : nullptr;
@@ -29,6 +44,9 @@ namespace helpers {
 
 		CloseClipboard();
 		return out;
+#else
+		return {};
+#endif
 	}
 
 	inline short getLevelType(GJGameLevel* level) {
@@ -74,8 +92,6 @@ namespace helpers {
 		Mod::get()->setSavedValue<std::string>("DISCORD_REFRESH_TOKEN", DISCORD_REFRESH_TOKEN);
 		Mod::get()->setSavedValue<long long>("TOKEN_EXPIRY", TOKEN_EXPIRY);
 
-		log::info("got access token: {}", DISCORD_ACCESS_TOKEN);
-		log::info("got refresh token: {}", DISCORD_REFRESH_TOKEN);
 		log::info("expires {}", TOKEN_EXPIRY);
 		initIPC();
 	};

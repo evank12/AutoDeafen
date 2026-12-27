@@ -33,8 +33,15 @@ using namespace geode::prelude;
 #include <cocos2d.h>
 
 $on_mod(Loaded) {
-	if (Mod::get()->hasSavedValue("CLIENT_ID")) CLIENT_ID = Mod::get()->getSavedValue<std::string>("CLIENT_ID");
-	if (Mod::get()->hasSavedValue("CLIENT_SECRET")) CLIENT_SECRET = Mod::get()->getSavedValue<std::string>("CLIENT_SECRET");
+    if (Mod::get()->getSettingValue<bool>("save_credentials")) {
+        if (Mod::get()->hasSavedValue("CLIENT_ID")) CLIENT_ID = Mod::get()->getSavedValue<std::string>("CLIENT_ID");
+        if (Mod::get()->hasSavedValue("CLIENT_SECRET")) CLIENT_SECRET = Mod::get()->getSavedValue<std::string>("CLIENT_SECRET");
+    } else {
+        CLIENT_ID.clear();
+        CLIENT_SECRET.clear();
+        Mod::get()->setSavedValue<std::string>("CLIENT_ID", "");
+        Mod::get()->setSavedValue<std::string>("CLIENT_SECRET", "");
+    }
     if (Mod::get()->hasSavedValue("DISCORD_ACCESS_TOKEN")) {
 
     	log::info("loaded");
@@ -50,7 +57,6 @@ $on_mod(Loaded) {
             helpers::sendRefreshRequest();
         } else {
             DISCORD_ACCESS_TOKEN = Mod::get()->getSavedValue<std::string>("DISCORD_ACCESS_TOKEN");
-            log::info("loaded saved auth token {}", DISCORD_ACCESS_TOKEN);
             helpers::initIPC();
         }
     }
@@ -150,12 +156,15 @@ class $modify(MyPauseLayer, PauseLayer) {
 	}
 
 	void onAutoDeafenMenuClick(CCObject* target) {
+#if defined(_WIN32)
 		if (!DISCORD_ACCESS_TOKEN.empty()) {
-		// if (ipc::authenticated) {
 			openModPopup();
 		} else {
 			gui::openSetupPopup();
 		}
+#else
+		gui::openSetupPopup();
+#endif
 	}
 	void customSetup() {
         PauseLayer::customSetup();

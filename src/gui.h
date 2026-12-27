@@ -1,7 +1,6 @@
 #pragma once
 
-#include <windows.h>
-#include <shellapi.h>
+#include <cocos2d.h>
 #include <cmath>
 
 #include <Geode/Geode.hpp>
@@ -9,6 +8,10 @@
 #include <Geode/ui/Popup.hpp>
 
 #include "oauth.h"
+
+inline void openExternalLink(const std::string& url) {
+    cocos2d::CCApplication::sharedApplication()->openURL(url.c_str());
+}
 
 inline std::string formatPercentageString(float value) {
     auto formatted = std::to_string(std::round(value * 100000.f) / 100000.f);
@@ -21,11 +24,6 @@ inline std::string formatPercentageString(float value) {
     return formatted;
 }
 
-/**
- * To anyone reading my code- I initially made this mod with the intention to have my own application interface with the discord client.
- * However, after finding out that the mod wasn't working on other peoples' machines, I discovered that RPC has been in a "private beta" for 7 years.
- * Therefore, I have to have everyone create their own application. Kinda annoying but still better than keybinds.
- */
 class AuthLayer : public geode::Popup {
 public:
     void onClose(CCObject* a) override {
@@ -45,16 +43,15 @@ protected:
     CCLabelBMFont* clientId;
     CCLabelBMFont* clientSecret;
     void openTutorial(CCObject*) {
-        ShellExecuteA(nullptr, "open", "https://github.com/tiny-nny/AutoDeafen", nullptr, nullptr, SW_SHOWNORMAL);
+        openExternalLink("https://github.com/evank12/AutoDeafen");
         log::info("opened docs");
     }
     void pasteClientId(CCObject*) {
 
         std::string paste = helpers::getClipboardText();
-        log::info("pasted client id {}", paste);
 
         CLIENT_ID = paste;
-        Mod::get()->setSavedValue<std::string>("CLIENT_ID", CLIENT_ID);
+        helpers::persistClientCredentials();
 
         clientId->setString(paste.c_str());
 
@@ -62,19 +59,19 @@ protected:
     void pasteClientSecret(CCObject*) {
 
         std::string paste = helpers::getClipboardText();
-        log::info("pasted client secret {}", paste);
 
         CLIENT_SECRET = paste;
-        Mod::get()->setSavedValue<std::string>("CLIENT_SECRET", CLIENT_SECRET);
+        helpers::persistClientCredentials();
 
         clientSecret->setString(paste.c_str());
 
     }
     void done(CCObject* c) {
 
-        log::info("next");
+        helpers::persistClientCredentials();
         oauth::startServer();
-        ShellExecuteA(nullptr, "open", ("https://discord.com/oauth2/authorize?client_id=" + CLIENT_ID + "&response_type=code&redirect_uri=http%3A%2F%2Flocalhost%3A8000&scope=rpc.voice.write+rpc").c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+        auto url = "https://discord.com/oauth2/authorize?client_id=" + CLIENT_ID + "&response_type=code&redirect_uri=http%3A%2F%2Flocalhost%3A8000&scope=rpc.voice.write+rpc";
+        openExternalLink(url);
         AuthLayer::onClose(c);
 
 
@@ -85,7 +82,7 @@ protected:
 
         CCPoint topMiddle = ccp(m_size.width/2.f, m_size.height);
 
-        auto topLabel = CCLabelBMFont::create("Setup", "goldFont.fnt");
+        auto topLabel = CCLabelBMFont::create("ekfun AutoDeafen Setup", "goldFont.fnt");
         topLabel->setAnchorPoint({0.5, 0.5});
         topLabel->setScale(1.0f);
         topLabel->setPosition(topMiddle + ccp(0, 5));
@@ -142,23 +139,27 @@ namespace gui {
     }
 
     inline void openSetupPopup() {
-
+#if defined(_WIN32)
         oauth::startServer();
         geode::createQuickPopup(
-            "AutoDeafen",
-            "<cj>AutoDeafen requires some setting-up.</c> <cg>Press 'Open' to open a tutorial link on how to set up autodeafen.</c>",
+            "ekfun AutoDeafen",
+            "<cj>AutoDeafen requires setup.</c> <cg>Open the ekfun AutoDeafen repository for setup instructions.</c>",
             "Later", "Open",
             [](auto, bool btn2) {
                 if (btn2) {
-                    log::info("opening docs");
                     openPastingSetup();
-                    ShellExecuteA(nullptr, "open", "https://github.com/tiny-nny/AutoDeafen", nullptr, nullptr, SW_SHOWNORMAL);
-                    log::info("opened docs");
+                    openExternalLink("https://github.com/evank12/AutoDeafen");
                 }
             }
         );
-
-
+#else
+        geode::createQuickPopup(
+            "ekfun AutoDeafen",
+            "This build can run on mobile, but Discord Mobile does not expose the local RPC voice controls required for automatic deafen. Mobile-call deafen is not supported by Discord's current client interface.",
+            "OK", "Close",
+            [](auto, bool) {}
+        );
+#endif
     }
     
 }
@@ -203,7 +204,7 @@ class ConfigLayer : public geode::Popup {
             CCPoint topLeftCorner = ccp(0, m_size.height);
             CCPoint topMiddle = ccp(m_size.width/2.f, m_size.height);
 
-            auto topLabel = CCLabelBMFont::create("AutoDeafen", "goldFont.fnt");
+            auto topLabel = CCLabelBMFont::create("ekfun AutoDeafen", "goldFont.fnt");
             topLabel->setAnchorPoint({0.5, 0.5});
             topLabel->setScale(1.0f);
             topLabel->setPosition(topLeftCorner + ccp(142, 5));

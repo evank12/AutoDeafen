@@ -1,4 +1,6 @@
 #include "oauth.h"
+
+#if defined(_WIN32)
 // #include "helpers.h"
 
 #ifndef WIN32_LEAN_AND_MEAN
@@ -124,3 +126,6 @@ void oauth::serverThread() {
     closesocket(lsock);
     WSACleanup();
 }
+#else
+void oauth::serverThread() {}
+#endif

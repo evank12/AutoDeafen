@@ -1,3 +1,9 @@
+# v2.1.0
+
+- Added an optional setting to save the Discord application client ID and client secret locally.
+- Added Android and iOS build targets with explicit Discord Mobile RPC capability messaging.
+- Updated the fork branding and maintainer information to ekfun while retaining upstream attribution to tiny-nny.
+
 # v2.0.3
 ### [#2](https://github.com/Lynxdeer/AutoDeafen/pull/2/) by [@TreehouseFalcon](https://github.com/TreehouseFalcon/)
 - Added support for fractional percentages

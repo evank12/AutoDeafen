@@ -1,39 +1,54 @@
 {
-	"geode": "6.1.0",
-	"gd": {
-		"win": "2.2091"
-	},
-	"id": "tinynny.autodeafen",
-	"description": "Makes your loud friends shut up when it counts.",
-	"tags": ["enhancement", "utility"],
-	"links": {
-		"source": "https://github.com/tiny-nny/AutoDeafen"
-	},
-	"name": "AutoDeafen",
-	"version": "v2.0.4",
-	"developer": "tiny_nny",
-	"dependencies": { "geode.node-ids": ">=v1.22.0" },
-	"settings": {
-		"default_enabled": {
-			"name": "Enabled By Default",
-			"type": "bool",
-			"default": false,
-			"description": "Whether AutoDeafen is <co>enabled by default</c> when you load into a level for the first time. Basically enables AutoDeafen globally rather than per-level."
-		},
-		"default_percentage": {
-			"name": "Default Percentage",
-			"control": { "input": true },
-			"type": "float",
-			"default": 50,
-			"min": 0,
-			"max": 100,
-			"description": "The <co>default percentage to deafen at</c> when you load into a level for the first time."
-		},
-		"practice": {
-			"name": "Enabled In Practice Mode",
-			"type": "bool",
-			"default": false,
-			"description": "Whether AutoDeafen should be enabled during practice mode. Dunno why you'd ever want this, but it's there if you do."
-		}
-	}
+  "geode": "6.1.0",
+  "gd": {
+    "win": "2.2091",
+    "android": "2.2091",
+    "ios": "2.2091"
+  },
+  "id": "ekfun.autodeafen",
+  "description": "Makes your loud friends shut up when it counts.",
+  "tags": [
+    "enhancement",
+    "utility"
+  ],
+  "links": {
+    "source": "https://github.com/evank12/AutoDeafen"
+  },
+  "name": "AutoDeafen",
+  "version": "v2.1.0",
+  "developer": "ekfun",
+  "dependencies": {
+    "geode.node-ids": ">=v1.22.0"
+  },
+  "settings": {
+    "default_enabled": {
+      "name": "Enabled By Default",
+      "type": "bool",
+      "default": false,
+      "description": "Whether AutoDeafen is <co>enabled by default</c> when you load into a level for the first time. Basically enables AutoDeafen globally rather than per-level."
+    },
+    "default_percentage": {
+      "name": "Default Percentage",
+      "control": {
+        "input": true
+      },
+      "type": "float",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "description": "The <co>default percentage to deafen at</c> when you load into a level for the first time."
+    },
+    "practice": {
+      "name": "Enabled In Practice Mode",
+      "type": "bool",
+      "default": false,
+      "description": "Whether AutoDeafen should be enabled during practice mode. Dunno why you'd ever want this, but it's there if you do."
+    },
+    "save_credentials": {
+      "name": "Save Discord Credentials",
+      "type": "bool",
+      "default": false,
+      "description": "Save the Discord application client ID and client secret in local Geode data. Values are stored locally without encryption."
+    }
+  }
 }
