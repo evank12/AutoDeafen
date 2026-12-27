@@ -42,6 +42,9 @@ $on_mod(Loaded) {
         Mod::get()->setSavedValue<std::string>("CLIENT_ID", "");
         Mod::get()->setSavedValue<std::string>("CLIENT_SECRET", "");
     }
+    geode::listenForSettingChanges<bool>("save_credentials", [](bool) {
+        helpers::persistClientCredentials();
+    });
     if (Mod::get()->hasSavedValue("DISCORD_ACCESS_TOKEN")) {
 
     	log::info("loaded");

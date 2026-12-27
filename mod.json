@@ -6,7 +6,7 @@
     "ios": "2.2091"
   },
   "id": "ekfun.autodeafen",
-  "description": "Makes your loud friends shut up when it counts.",
+  "description": "Automatically deafens your Discord desktop client at a configured Geometry Dash percentage.",
   "tags": [
     "enhancement",
     "utility"
@@ -14,7 +14,7 @@
   "links": {
     "source": "https://github.com/evank12/AutoDeafen"
   },
-  "name": "AutoDeafen",
+  "name": "ekfun AutoDeafen",
   "version": "v2.1.0",
   "developer": "ekfun",
   "dependencies": {
@@ -48,7 +48,7 @@
       "name": "Save Discord Credentials",
       "type": "bool",
       "default": false,
-      "description": "Save the Discord application client ID and client secret in local Geode data. Values are stored locally without encryption."
+      "description": "Save the Discord application client ID and client secret locally. Turning this off immediately clears both saved values. Values are stored without encryption."
     }
   }
 }
